@@ -37,7 +37,8 @@ Other flags : --sysroot=${SDKTARGETSYSROOT}
 ### Développer un driver (Kernel space)
 Le premier besoin est d'ajouter les sources du noyau Linux au SDK, nécessaire au développement d'un driver. Pour cela, Yocto propose le package kernel-devsrc qu'il est possible d'intégrer au SDK grâce à la ligne TOOLCHAIN_TARGET_TASK_append=" kernel-devsrc" dans le fichier local.conf. 
 Mettez à jour votre SDK s'il ne contenait pas les sources, puis redéployer le sur votre PC de développement.
-Il convient ensuite de compiler les sources du noyau pour pouvoir développer le driver :
+
+Il convient ensuite de **compiler les sources du noyau** pour pouvoir développer le driver :
 1. Ajouter export KERNEL_SRC=/absolute_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts au script d'environnement du SDK
 1. Sourcez le script d'environnement.
 1. Exécutez les commandes suivantes : 
