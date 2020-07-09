@@ -13,6 +13,7 @@ Un kit de développement logiciel (SDK) est un ensemble d’outils logiciels des
 Plus simplement, le eSDK, est un répertoire autonome qui contient un ensemble de ressources permettant la compilation de sources pour la génération de fichiers à destination d’une cible matériel.
 
 ## Configurer Eclipse pour cross-compiler avec Yocto
+Pour la suite du tutoriel, il faut avoir déjà déployé le SDK sur votre PC de développement.
 ### Développer une application (User space)
 Pour configurer un **nouveau projet de développement C++ sous Eclipse**, suivez les étapes ci-dessous :
 1. Ouvrez une fenêtre de terminal
@@ -34,6 +35,16 @@ Other flags : --sysroot=${SDKTARGETSYSROOT}
    * Dans C/C++ Build -> Settings -> Cross G++ Linker-> Librairies : cliquer sur l’icone [page + vert] et renseigner le chemin d’accès vers vos librairies.
 
 ### Développer un driver (Kernel space)
+Le premier besoin est d'ajouter les sources du noyau Linux au SDK, nécessaire au développement d'un driver. Pour cela, Yocto propose le package kernel-devsrc qu'il est possible d'intégrer au SDK grâce à la ligne TOOLCHAIN_TARGET_TASK_append=" kernel-devsrc" dans le fichier local.conf. 
+Mettez à jour votre SDK s'il ne contenait pas les sources, puis redéployer le sur votre PC de développement.
+Il convient ensuite de compiler les sources du noyau pour pouvoir développer le driver :
+1. Ajouter export KERNEL_SRC=/absolute_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts au script d'environnement du SDK
+1. Sourcez le script d'environnement.
+1. Exécutez les commandes suivantes : 
+   * cd ${KERNEL_SRC}
+   * sudo make ARCH=arm CROSS_COMPILE=${OECORE_NATIVE_SYSROOT}/usr/bin/arm-poky-linux-gnueabi/arm-poky-linux-gnueabi-
+   * Attendez la fin de le compilation du noyau
+
 Pour configurer un **nouveau projet de développement driver C sous Eclipse**, suivez les étapes ci-dessous :
 1. Ouvrez une fenêtre de terminal
 1. Sourcez le script d'environnement du SDK : source poky-glibc-x86_64-base-image-cortexa7t2hf-neon-toolchain-ext-2.6.4.sh (fenêtre bash) (faite unset LD_LIBRARY_PATH en cas de message d'erreur)
