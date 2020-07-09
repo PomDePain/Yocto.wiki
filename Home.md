@@ -1,4 +1,4 @@
-# Yocto Project et son SDK
+# Développer avec le SDK de Yocto Project
 Ce tutoriel explique comment configurer un projet Eclipse pour développer sur une cible conçue avec Yocto Project et en se basant sur le SDK. Il commence par une rapide description de Yocto et du SDK, puis décrit les configurations. Cela n'étant pas très documenter sur internet, j'ai trouvé judicieux de partager une partie de mes travaux ! :)
 
 
@@ -30,7 +30,27 @@ Pour configurer un **nouveau projet de développement C++ sous Eclipse**, suivez
    * Dans C/C++ Build -> Settings -> Cross G++ Linker -> Miscellaneous : Command : g++ -march=armv7ve -mthumb -mfpu=neon -mfloat-abi=hard -mcpu=cortex-a7
 Other flags : --sysroot=${SDKTARGETSYSROOT}
 1. Pour ajouter des dépendances :
-Dans C/C++ Build -> Settings -> Cross G++ Compiler -> Includes : cliquer sur l’icone [page + vert] et renseigner le chemin d’accès vers vos headers. 
-Dans C/C++ Build -> Settings -> Cross G++ Linker-> Librairies : cliquer sur l’icone [page + vert] et renseigner le chemin d’accès vers vos librairies.
+   * Dans C/C++ Build -> Settings -> Cross G++ Compiler -> Includes : cliquer sur l’icone [page + vert] et renseigner le chemin d’accès vers vos headers. 
+   * Dans C/C++ Build -> Settings -> Cross G++ Linker-> Librairies : cliquer sur l’icone [page + vert] et renseigner le chemin d’accès vers vos librairies.
 
 ### Développer un driver (Kernel space)
+Pour configurer un **nouveau projet de développement driver C sous Eclipse**, suivez les étapes ci-dessous :
+1. Ouvrez une fenêtre de terminal
+1. Sourcez le script d'environnement du SDK : source poky-glibc-x86_64-base-image-cortexa7t2hf-neon-toolchain-ext-2.6.4.sh (fenêtre bash) (faite unset LD_LIBRARY_PATH en cas de message d'erreur)
+1. Lancez Eclipse depuis le même terminal
+1. Go to File → New Project → Makefile Project with existing code
+   * Renseignez un nom au projet et indiquer la position de hello-mod : my_path_to_sdk/layers/meta-kernelsrc/recipes-module/hello-mod/files
+   * Décochez C++ puis cliquez sur Finish
+1. Aller dans Project -> Properties et faites les configurations suivantes :
+   * Dans C/C++ Build → Build command : make ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE}
+   * Dans C/C++ Build → Behavior → Build (incremental build) → cochez et supprimez le "all" (la case doit être vide)
+   * Dans C/C++ General → Enable project specific setting
+   * Dans C/C++ General → Indexer : Enable project specific setting
+   * Dans C/C++ General → Preprocessor Includes → GNU C → CDT User Setting Entries → Add → Preprocessor Macors File (File System Path) : 
+    _/my_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts/include/generated/autoconf.h_
+   * Dans C/C++ General → Paths and Symbols → Includes → GNU C → Add
+     _my_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts/arch/arm/include/generated/asm_
+     _my_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts/source/include_
+     _my_path_to_sdk/layers/meta-kernelsrc/recipes-kernelsrc/kernel_source/kernel-build-artifacts/source/arch/arm/include_
+   * Dans C/C++ General → Paths and Symbols → Symbols → GNU C → Add : __KERNEL__ = 1
+1. Appuyez sur Apply and Close et compilez le driver avec le marteau !
