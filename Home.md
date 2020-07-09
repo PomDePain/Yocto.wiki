@@ -12,10 +12,10 @@ Un kit de développement logiciel (SDK) est un ensemble d’outils logiciels des
 * L’Environment Setup Script : un fichier script, qui permet de configurer l’environnement de développement en définissant des variables d’environnement et en préparant l’utilisation du SDK.
 Plus simplement, le eSDK, est un répertoire autonome qui contient un ensemble de ressources permettant la compilation de sources pour la génération de fichiers à destination d’une cible matériel.
 
-## Configurer Eclipse pour cross-compiler avec Yocto
+## Configurer Eclipse pour cross-compiler avec Yocto **sans le plug-in**
 Pour la suite du tutoriel, il faut avoir déjà déployé le SDK sur votre PC de développement.
 ### Développer une application (User space)
-Pour configurer un **nouveau projet de développement C++ sous Eclipse**, suivez les étapes ci-dessous :
+Pour configurer un **nouveau projet de développement C++ sous Eclipse** (Cross GCC), suivez les étapes ci-dessous :
 1. Ouvrez une fenêtre de terminal
 1. Sourcez le script d'environnement du SDK : source poky-glibc-x86_64-base-image-cortexa7t2hf-neon-toolchain-ext-2.6.4.sh (fenêtre bash) (faite unset LD_LIBRARY_PATH en cas de message d'erreur)
 1. Lancez Eclipse depuis le même terminal
